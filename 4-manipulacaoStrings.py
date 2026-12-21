@@ -5,6 +5,8 @@ Descrição:
     2 - Comparar o comportamento de read(), readline(), readlines() e iteração direta.
     3 - Demonstrar limpeza de espaços/quebras com str.strip() e inspeção com !r / repr().
     4 - Contar e exibir linhas com conteúdo (sem separar caracteres).
+    5 - Contar frequência de um termo isolado por espaço com split() + count().
+    6 - Junção de palavras com join()
 """
 
 from pathlib import Path
@@ -33,6 +35,15 @@ def contar_linhas_com_conteudo(linhas: list[str]) -> int:
     # Em arquivos grandes, remover linhas em branco manualmente é inviável;
     # strip() + teste de verdade (truthiness) ignora '', '   ' e '\n'.
     return sum(1 for linha in linhas if linha.strip())
+
+
+def contar_ocorrencias_token(texto: str, palavra_chave: str) -> tuple[list[str], int]:
+    """Divide por espaços e conta ocorrências exatas do token na lista resultante."""
+    # Nota de consulta:
+    # - Evita substring acidental em relação a str.count(palavra_chave).
+    # - Limitações: não normaliza maiúsculas/minúsculas nem remove pontuação colada.
+    termos = texto.split()
+    return termos, termos.count(palavra_chave)
 
 
 def exibir_secao(titulo: str) -> None:
@@ -77,6 +88,22 @@ def main() -> None:
     exibir_secao("Contagem de linhas com conteúdo")
     total_com_conteudo = contar_linhas_com_conteudo(linhas)
     print(f"Total de linhas com conteúdo: {total_com_conteudo}")
+
+    # 6. Contagem de frequência de palavras (isolamento por espaço)
+    exibir_secao("count — Contador de frequência de palavras")
+    palavra_chave = "Reia"
+    lista_de_termos, contador_frequencia_palavras = contar_ocorrencias_token(
+        conteudo, palavra_chave
+    )
+    print(lista_de_termos)
+    print(f"Palavra-chave: {palavra_chave} | Repetições: {contador_frequencia_palavras}")
+
+    # 7. Concatenando palavras (reconstrução linear)
+    exibir_secao("Concatenando palavras")
+    # Nota: split() descartou \n e múltiplos espaços; join() recria tudo com ' ' ou o que definirmos ', '...
+    string_final = " ".join(lista_de_termos)
+    print(string_final)
+
 
 
 if __name__ == "__main__":

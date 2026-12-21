@@ -10,7 +10,11 @@ O código é documentado com foco na clareza didática, separando conceitos fund
 
 ```text
 .
-├── manipulacao-de-arquivos/          # Manipulação segura de arquivos e gerenciadores de contexto
-│   ├── manipulacaoArquivos.py
-│   └── 
+├── manipulacao-de-arquivos/            # Manipulação segura de arquivos e gerenciadores de contexto
+│   ├── 1-manipulacaoArquivos.py
+│   ├── 2-manipulacaoArquivosExercicio.py
+│   ├── 3-manipulacaoArquivosBinarios.py
+│   └── 4-manipulacaoStrings.py
+├── mitologia.txt                       # Arquivo de texto base
 └── README.md
+```
